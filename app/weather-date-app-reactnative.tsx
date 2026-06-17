@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { 
   StyleSheet, 
   Text, 
@@ -6,7 +6,6 @@ import {
   ScrollView, 
   SafeAreaView, 
   StatusBar, 
-  ActivityIndicator 
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
@@ -65,59 +64,66 @@ export default function DashboardScreen() {
       
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.scrollContent}>
-          
-          {/* Header Location */}
-          <View style={styles.locationContainer}>
-            <Ionicons name="location-sharp" size={14} color={COLORS.metallicGold} />
-            <Text style={styles.locationText}>NASUGBU BATANGAS, PH</Text>
-          </View>
-
-          {/* Card 1: Current Time */}
-          <View style={styles.card}>
-            <View style={styles.cardHeader}>
-              <Ionicons name="time-outline" size={14} color={COLORS.metallicGold} />
-              <Text style={styles.cardTitle}>CURRENT TIME</Text>
+          <View style={styles.cardsContainer}>
+            {/* Header Location */}
+            <View style={styles.locationContainer}>
+              <Ionicons name="location-sharp" size={16} color={COLORS.metallicGold} />
+              <Text style={styles.locationText}>NASUGBU BATANGAS, PH</Text>
             </View>
-            <Text style={styles.timeText}>{phTime}</Text>
-            <Text style={styles.dateText}>{phDate}</Text>
-          </View>
 
-          {/* Card 2: Weather Updates */}
-          <View style={styles.card}>
-            <View style={styles.cardHeader}>
-              <Ionicons name="cloudy-night-outline" size={14} color={COLORS.metallicGold} />
-              <Text style={styles.cardTitle}>WEATHER UPDATES</Text>
-            </View>
-            <Text style={styles.weatherTemp}>31°C</Text>
-            <Text style={styles.weatherStatus}>Partly Cloudy</Text>
-            
-            {/* Weather Metrics */}
-            <View style={styles.weatherMetricsRow}>
-              <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>HUMIDITY</Text>
-                <Text style={styles.metricValue}>65%</Text>
+            {/* Card 1: Current Time */}
+            <View style={styles.card}>
+              <View style={styles.cardHeader}>
+                <Ionicons name="time-outline" size={18} color={COLORS.metallicGold} />
+                <Text style={styles.cardTitle}>CURRENT TIME</Text>
               </View>
-              <View style={styles.metricItem}>
-                <Text style={styles.metricLabel}>WIND</Text>
-                <Text style={styles.metricValue}>12 km/h</Text>
+              <Text style={styles.timeText}>{phTime}</Text>
+              <Text style={styles.dateText}>{phDate}</Text>
+            </View>
+
+            {/* Card 2: Weather Updates */}
+            <View style={styles.card}>
+              <View style={styles.cardHeader}>
+                <Ionicons name="cloudy-night-outline" size={18} color={COLORS.metallicGold} />
+                <Text style={styles.cardTitle}>WEATHER UPDATES</Text>
+              </View>
+                <Text style={styles.weatherTemp}>31°C</Text>
+                <Text style={styles.weatherStatus}>Partly Cloudy</Text>
+              
+              {/* Weather Metrics */}
+              <View style={styles.weatherMetricsRow}>
+                <View style={styles.metricCombined}>
+                  <View style={styles.metricCol}>
+                    <Text style={styles.metricLabel}>HUMIDITY</Text>
+                    <Text style={styles.metricValue}>65%</Text>
+                  </View>
+                  <View style={styles.metricCombinedSeparator} />
+                  <View style={styles.metricCol}>
+                    <Text style={styles.metricLabel}>WIND</Text>
+                    <Text style={styles.metricValue}>12 km/h</Text>
+                  </View>
+                </View>
               </View>
             </View>
-          </View>
 
-          {/* Card 3: React Native Status ("SIR MAGS") */}
-          <View style={styles.card}>
-            <View style={styles.cardHeader}>
-              <MaterialCommunityIcons name="react" size={14} color={COLORS.metallicGold} />
-              <Text style={styles.cardTitle}>REACT NATIVE</Text>
-            </View>
-            <Text style={styles.magsText}>Regiee</Text>
-          </View>
+            {/* (Removed separate Humidity/Wind cards) */}
 
-          {/* Footer Component featuring ActivityIndicator / Live Monitors */}
-          <View style={styles.footerContainer}>
-            <ActivityIndicator size="small" color={COLORS.metallicGold} style={styles.loader} />
-            <Text style={styles.footerText}>REACT NATIVE - LIVE MONITORS</Text>
-          </View>
+            {/* Card 3: React Native Status ("SIR MAGS") */}
+<View style={styles.card}>
+  <View style={styles.cardHeader}>
+    <MaterialCommunityIcons name="react" size={18} color={COLORS.metallicGold} />
+    <Text style={styles.cardTitle}>REACT NATIVE</Text>
+  </View>
+  <Text style={styles.magsText}>Regiee</Text>
+</View>
+</View>
+
+{/* Footer Component featuring ActivityIndicator / Live Monitors */}
+<View style={styles.footerContainer}>
+  {/* Binago ang size sa 18 para terno sa taas */}
+  <MaterialCommunityIcons name="react" size={18} color={COLORS.metallicGold} style={styles.footerIcon} /> 
+  <Text style={styles.footerText}>REACT NATIVE - LIVE MONITORS</Text>
+</View>
 
         </ScrollView>
       </SafeAreaView>
@@ -134,114 +140,165 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingHorizontal: 24,
-    paddingTop: 20,
-    paddingBottom: 40,
+    paddingHorizontal: 8,
+    paddingTop: 12,
+    paddingBottom: 20,
     alignItems: 'center',
+    flexGrow: 1,
+    justifyContent: 'space-between',
+  },
+  cardsContainer: {
+    alignItems: 'center',
+    width: '100%',
   },
   locationContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: COLORS.translucentBlack,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
     borderRadius: 20,
-    marginBottom: 25,
+    marginBottom: 12,
   },
   locationText: {
     color: COLORS.pureWhite,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '700',
     marginLeft: 5,
     letterSpacing: 0.5,
   },
-  card: {
-    width: '100%',
-    backgroundColor: COLORS.translucentWhite,
-    borderColor: COLORS.softWhiteBorder,
-    borderWidth: 1,
-    borderRadius: 16,
-    padding: 18,
-    marginBottom: 16,
-  },
+      card: {
+        width: '94%',
+        alignSelf: 'center',
+        maxWidth: 720,
+        backgroundColor: COLORS.translucentWhite,
+        borderColor: COLORS.softWhiteBorder,
+        borderWidth: 1,
+        borderRadius: 16,
+        paddingVertical: 28,
+        paddingHorizontal: 24,
+        marginBottom: 10,
+        minHeight: 160,
+      },
   cardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 16,
   },
   cardTitle: {
     color: COLORS.metallicGold,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     marginLeft: 6,
     letterSpacing: 0.5,
   },
   timeText: {
     color: COLORS.pureWhite,
-    fontSize: 26,
+    fontSize: 52,
     fontWeight: 'bold',
     letterSpacing: 0.5,
   },
   dateText: {
     color: COLORS.mediumGray,
-    fontSize: 11,
-    marginTop: 4,
+    fontSize: 13,
+    marginTop: 8,
   },
   weatherTemp: {
     color: COLORS.pureWhite,
-    fontSize: 36,
+    fontSize: 44,
     fontWeight: 'bold',
   },
   weatherStatus: {
     color: COLORS.pureWhite,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '500',
-    marginTop: 2,
+    marginTop: 4,
+  },
+  metricValueLarge: {
+    color: COLORS.pureWhite,
+    fontSize: 36,
+    fontWeight: '800',
+    marginTop: 8,
+    textAlign: 'center',
+  },
+  metricSubText: {
+    color: COLORS.mediumGray,
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 6,
   },
   weatherMetricsRow: {
     flexDirection: 'row',
-    marginTop: 20,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.softWhiteBorder,
+    marginTop: 24,
+    borderTopWidth: 0,
+    borderTopColor: 'transparent',
     paddingTop: 12,
+    justifyContent: 'space-between',
   },
   metricItem: {
     flex: 1,
     alignItems: 'center',
+    backgroundColor: COLORS.darkBurgundy,
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    borderRadius: 12,
+    marginHorizontal: 0,
   },
+  metricCombined: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: COLORS.darkBurgundy,
+    borderRadius: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 8,
+    width: '100%',
+    justifyContent: 'center',
+  },
+  metricCol: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  metricCombinedSeparator: {
+    width: 1,
+    height: 36,
+    backgroundColor: COLORS.softWhiteBorder,
+    marginHorizontal: 12,
+    borderRadius: 1,
+  },
+  /* metricSeparator removed — using metricCombinedSeparator instead */
   metricLabel: {
-    color: COLORS.mediumGray,
-    fontSize: 9,
-    fontWeight: '600',
+    color: COLORS.metallicGold,
+    fontSize: 12,
+    fontWeight: '700',
     letterSpacing: 0.5,
   },
   metricValue: {
     color: COLORS.pureWhite,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: '700',
-    marginTop: 2,
+    marginTop: 4,
   },
   magsText: {
     color: COLORS.pureWhite,
-    fontSize: 22,
+    fontSize: 28,
     fontWeight: '900',
     textAlign: 'center',
     letterSpacing: 1,
-    paddingVertical: 10,
+    paddingVertical: 12,
   },
   footerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 20,
+    marginTop: 12,
   },
-  loader: {
+  
+  footerIcon: {
     marginRight: 8,
-    transform: [{ scale: 0.8 }],
   },
   footerText: {
     color: COLORS.mediumGray,
-    fontSize: 9,
+    fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.5,
   },
